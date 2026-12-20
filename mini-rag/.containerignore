@@ -2,6 +2,10 @@
 .git
 .gitignore
 
+# Container build files
+.containerignore
+Containerfile
+
 # Secrets 
 .env
 .env.*
