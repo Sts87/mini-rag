@@ -4,6 +4,11 @@ name: CI workflow
 on:
   pull_request:
     branches: [main]
+    paths:
+      - ".github/workflows/ci.yml"
+      - "mini-rag/src/**"
+      - "mini-rag/pyproject.toml"
+      - "mini-rag/uv.lock"
 
 permissions:
   contents: read
@@ -24,11 +29,16 @@ jobs:
         with:
           version: "latest"
           working-directory: mini-rag/
+          enable-cache: "auto"
 
-      - name: Lint
+      - name: Ruff linter
         working-directory: mini-rag/
         run: |
           uv sync --locked
           uv run ruff check src/
           uv run ruff format src/ --check
+        
+      - name: Deptry linter
+        working-directory: mini-rag/
+        run: uv run deptry .
 ...
